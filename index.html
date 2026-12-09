@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Real Car Parking Master</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="flash"></div><div id="toast"></div><div id="err" class="off"></div>
+
+<section id="menu" class="scr">
+  <h1>REAL CAR <b>PARKING</b> MASTER</h1>
+  <div class="coin">🪙 <span class="ct">0</span></div>
+  <p id="prog"></p>
+  <div class="col">
+    <button class="btn big" data-a="play">PLAY</button>
+    <button class="btn" data-a="levels">LEVELS</button>
+    <button class="btn" data-a="garage">GARAGE</button>
+    <button class="btn" data-a="settings">SETTINGS</button>
+  </div>
+</section>
+
+<section id="levels" class="scr off">
+  <header><button class="btn sm" data-a="menu">←</button><h2>LEVELS</h2><div class="coin">🪙 <span class="ct">0</span></div></header>
+  <div id="grid"></div>
+</section>
+
+<section id="garage" class="scr off">
+  <header><button class="btn sm" data-a="menu">←</button><h2>GARAGE</h2><div class="coin">🪙 <span class="ct">0</span></div></header>
+  <div class="gar">
+    <div class="row"><button class="btn sm" data-a="gprev">◀</button><h3 id="gName"></h3><button class="btn sm" data-a="gnext">▶</button></div>
+    <div id="gStats"></div>
+    <div id="gSw"></div>
+    <button class="btn" id="gBuy" data-a="gbuy"></button>
+    <div class="row"><button class="btn sm" id="tS" data-a="tspd"></button><button class="btn sm" id="tH" data-a="thnd"></button></div>
+  </div>
+</section>
+
+<section id="settings" class="scr off">
+  <header><button class="btn sm" data-a="sback">←</button><h2>SETTINGS</h2><span></span></header>
+  <div class="col set">
+    <label>Ovoz effektlari <input type="range" id="sSfx" min="0" max="1" step="0.05"></label>
+    <label>Musiqa <input type="range" id="sMus" min="0" max="1" step="0.05"></label>
+    <label>Boshqaruv sezgirligi <input type="range" id="sSen" min="0.6" max="1.5" step="0.05"></label>
+    <label>Grafik sifat <select id="sQ"><option value="high">Yuqori</option><option value="low">Past</option></select></label>
+    <button class="btn" data-a="reset">PROGRESSNI TOZALASH</button>
+  </div>
+</section>
+
+<div id="hud" class="off">
+  <div class="top">
+    <div id="hLvl"></div><div id="hTime"></div><div>💥 <span id="hCol">0</span></div>
+    <div class="coin">🪙 <span class="ct">0</span></div>
+    <button class="ib" data-a="cam">📷</button><button class="ib" data-a="restart">↻</button><button class="ib" data-a="pause">❚❚</button>
+  </div>
+  <div id="hSpd"><b>0</b> km/h</div>
+  <div id="hTask"></div><div id="hBarW"><i id="hBar"></i></div>
+  <div id="touch" class="off">
+    <div class="tl"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+    <div class="tr"><button data-k="hand">HAND</button><button data-k="brake">BRAKE</button><button data-k="down">▼</button><button data-k="up">GAS</button></div>
+  </div>
+</div>
+
+<div id="pause" class="modal off"><div class="box">
+  <h2>PAUSE</h2>
+  <button class="btn" data-a="resume">RESUME</button>
+  <button class="btn" data-a="restart">RESTART LEVEL</button>
+  <button class="btn" data-a="cam">CAMERA</button>
+  <button class="btn" data-a="snd" id="pSnd">SOUND</button>
+  <button class="btn" data-a="pset">SETTINGS</button>
+  <button class="btn" data-a="pmenu">MAIN MENU</button>
+</div></div>
+
+<div id="result" class="modal off"><div class="box">
+  <h2 id="rTitle"></h2>
+  <div id="rStars"></div>
+  <p id="rInfo"></p>
+  <button class="btn" data-a="retry">RETRY</button>
+  <button class="btn" data-a="next" id="rNext">NEXT LEVEL</button>
+  <button class="btn" data-a="pmenu">MENU</button>
+</div></div>
+
+<div id="confirm" class="modal off"><div class="box">
+  <h2 id="cMsg"></h2>
+  <button class="btn" data-a="yes">HA</button>
+  <button class="btn" data-a="no">YO'Q</button>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
